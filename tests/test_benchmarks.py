@@ -176,6 +176,7 @@ def get_tokensmith_answer(question, config, golden_chunks=None):
     from src.main import get_answer
     from src.instrumentation.logging import get_logger
     from src.config import RAGConfig
+    from src.planning import HeuristicQueryPlanner
     from src.retriever import BM25Retriever, FAISSRetriever, IndexKeywordRetriever, load_artifacts
     from src.ranking.ranker import EnsembleRanker
     import argparse
@@ -185,6 +186,7 @@ def get_tokensmith_answer(question, config, golden_chunks=None):
         index_prefix=config["index_prefix"],
         model_path=config.get("model_path"),
         system_prompt_mode=config.get("system_prompt_mode"),
+        use_planner=config.get("use_planner", False),
     )
 
     # Create RAGConfig from our test config
@@ -255,6 +257,10 @@ def get_tokensmith_answer(question, config, golden_chunks=None):
         "metadata": metadata,
     }
 
+    planner = None
+    if config.get("use_planner", False):
+        planner = HeuristicQueryPlanner(cfg)
+
     result = get_answer(
         question=question,
         cfg=cfg,
@@ -263,7 +269,8 @@ def get_tokensmith_answer(question, config, golden_chunks=None):
         artifacts=artifacts,
         console=None,
         golden_chunks=golden_chunks,
-        is_test_mode=True
+        is_test_mode=True,
+        planner=planner,
     )
     
     # Handle return value (answer, chunks_info, hyde_query) or just answer
@@ -356,7 +363,7 @@ def get_metric_weights(scorer, active_metric_names):
 def save_result(results_dir, result_data):
     """Save benchmark result to JSON file (one result per line)."""
     results_file = results_dir / "benchmark_results.json"
-    with open(results_file, "a") as f:
+    with open(results_file, "a", encoding="utf-8") as f:
         json.dump(result_data, f, indent=None, ensure_ascii=False, default=str)
         f.write("\n")
 
@@ -364,7 +371,7 @@ def save_result(results_dir, result_data):
 def log_failure(results_dir, benchmark_id, message):
     """Log benchmark failure to dedicated log file."""
     failed_log = results_dir / "failed_tests.log"
-    with open(failed_log, "a") as f:
+    with open(failed_log, "a", encoding="utf-8") as f:
         f.write(f"\n{'='*60}\n")
         f.write(f"BENCHMARK FAILURE: {benchmark_id}\n")
         f.write(f"{'='*60}\n")

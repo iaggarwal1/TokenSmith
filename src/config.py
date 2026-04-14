@@ -61,7 +61,7 @@ class RAGConfig:
     @classmethod
     def from_yaml(cls, path: os.PathLike) -> RAGConfig:
         with open(path, 'r') as f:
-            data = yaml.safe_load(open(path))
+            data = yaml.safe_load(f) or {}
         return cls(**data)
     
     def __post_init__(self):
@@ -99,13 +99,16 @@ class RAGConfig:
         strategy_dir.mkdir(parents=True, exist_ok=True)
         return strategy_dir
     
-    def get_config_state(self) -> None:
-        """Returns dict of all config parameters except chunk_config """
+    def get_config_state(self) -> dict:
+        """Returns dict of all config parameters except chunk_config."""
         state = self.__dict__.copy()
-        state.pop("chunk_config", None) # remove chunk_config to avoid serialization issues
-        # also pop any non-serializable fields if needed
+        state.pop("chunk_config", None)
         for key in list(state.keys()):
             if not isinstance(state[key], (int, float, str, bool, list, dict, type(None))):
                 state.pop(key)
         return state
+
+    def to_dict(self) -> dict:
+        """Alias for get_config_state(), used by the planning module."""
+        return self.get_config_state()
         

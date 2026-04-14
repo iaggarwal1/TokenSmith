@@ -15,6 +15,7 @@ from src.config import RAGConfig
 from src.generator import answer, double_answer, dedupe_generated_text
 from src.index_builder import build_index
 from src.instrumentation.logging import get_logger
+from src.planning import HeuristicQueryPlanner, QueryPlanner
 from src.ranking.ranker import EnsembleRanker
 from src.preprocessing.chunking import DocumentChunker
 from src.query_enhancement import generate_hypothetical_document, contextualize_query
@@ -46,6 +47,11 @@ def parse_args() -> argparse.Namespace:
         "--double_prompt",
         action="store_true",
         help="enable double prompting for higher quality answers"
+    )
+    parser.add_argument(
+        "--use_planner",
+        action="store_true",
+        help="enable adaptive query planning (adjusts retrieval config per query type)"
     )
 
     return parser.parse_args()
@@ -105,15 +111,31 @@ def get_answer(
     artifacts: Optional[Dict] = None,
     golden_chunks: Optional[list] = None,
     is_test_mode: bool = False,
-    additional_log_info: Optional[Dict[str, Any]] = None
+    additional_log_info: Optional[Dict[str, Any]] = None,
+    planner: Optional[QueryPlanner] = None,
 ) -> Union[str, Tuple[str, List[Dict[str, Any]], Optional[str]]]:
     """
     Run a single query through the pipeline.
-    """    
+
+    If *planner* is provided, it classifies the query and returns an
+    adapted RAGConfig (e.g. different retriever weights).  A new
+    EnsembleRanker is built from the adapted config so that per-query
+    weight changes actually take effect.
+    """
+    if planner is not None:
+        cfg = planner.plan(question)
+
     chunks = artifacts["chunks"]
     sources = artifacts["sources"]
     retrievers = artifacts["retrievers"]
     ranker = artifacts["ranker"]
+
+    if planner is not None:
+        ranker = EnsembleRanker(
+            ensemble_method=cfg.ensemble_method,
+            weights=cfg.ranker_weights,
+            rrf_k=int(cfg.rrf_k),
+        )
     # Ensure these locals exist for all control flows to avoid UnboundLocalError
     ranked_chunks: List[str] = []
     topk_idxs: List[int] = []
@@ -298,12 +320,16 @@ def run_chat_session(args: argparse.Namespace, cfg: RAGConfig):
         print(f"ERROR: {e}. Run 'index' mode first.")
         sys.exit(1)
 
+    planner = None
+    if getattr(args, "use_planner", False):
+        planner = HeuristicQueryPlanner(cfg)
+        print("Adaptive query planner enabled.")
+
     chat_history = []
     additional_log_info = {}
     print("Initialization complete. You can start asking questions!")
     print("Type 'exit' or 'quit' to end the session.")
     while True:
-        print("CHAT HISTORY:", chat_history)  # Debug print to trace chat history
         try:
             q = input("\nAsk > ").strip()
             if not q:
@@ -320,13 +346,16 @@ def run_chat_session(args: argparse.Namespace, cfg: RAGConfig):
                     additional_log_info["contextualized_query"] = effective_q
                     additional_log_info["original_query"] = q
                     additional_log_info["chat_history"] = chat_history
-                    print(f"Contextualized Query: {effective_q}")  # Debug print to trace contextualization
                 except Exception as e:
                     print(f"Warning: Failed to contextualize query: {e}. Using original query.")
                     effective_q = q
             
-            # Use the single query function. get_answer also renders the streaming markdown and takes care of logging, so we need not do anything else here.
-            ans = get_answer(effective_q, cfg, args, logger, console, artifacts=artifacts, additional_log_info=additional_log_info)
+            ans = get_answer(
+                effective_q, cfg, args, logger, console,
+                artifacts=artifacts,
+                additional_log_info=additional_log_info,
+                planner=planner,
+            )
 
             # Update Chat history (make it atomic for user + assistant turn)
             try:

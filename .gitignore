@@ -252,3 +252,7 @@ marimo/_lsp/
 __marimo__/
 
 tests/results
+
+new_instructions.txt
+*.tex
+project.html

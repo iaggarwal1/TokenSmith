@@ -1,15 +1,16 @@
 from __future__ import annotations
 from abc import ABC, abstractmethod
-from typing import Any, Dict
+from typing import Any, Dict, List
 from copy import deepcopy
 
 from src.config import RAGConfig
-from src.instrumentation.logging import get_logger
 
 
 class QueryPlanner(ABC):
     """
     Abstract base for query planners.
+    A planner inspects a query and returns an adapted RAGConfig
+    (e.g. different retriever weights or candidate pool size).
     """
 
     def __init__(self, base_cfg: RAGConfig):
@@ -22,13 +23,15 @@ class QueryPlanner(ABC):
 
     @abstractmethod
     def plan(self, query: str) -> RAGConfig:
-        """
-        Subclasses must override this to return an updated RAGConfig.
-        """
+        """Return an updated RAGConfig tuned for *query*."""
 
-    # ---- helper for subclasses ----
     def _log_decision(self, new_cfg: RAGConfig) -> None:
+        """Print any config fields that the planner changed."""
         base_dict = self.base_cfg.to_dict()
         new_dict = new_cfg.to_dict()
-        # TO DO - fix this
-        # get_logger().log_planner(self.name, base_dict, new_dict)
+        changes: List[str] = []
+        for key in new_dict:
+            if new_dict[key] != base_dict.get(key):
+                changes.append(f"  {key}: {base_dict.get(key)} -> {new_dict[key]}")
+        if changes:
+            print(f"[{self.name}] Config adjustments:\n" + "\n".join(changes))

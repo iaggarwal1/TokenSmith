@@ -125,6 +125,12 @@ def pytest_addoption(parser):
         action="store_true",
         help="List available metrics and exit"
     )
+    group.addoption(
+        "--use-planner",
+        action="store_true",
+        default=False,
+        help="Enable adaptive query planner (adjusts retrieval per query type)"
+    )
 
 
 @pytest.fixture(scope="session")
@@ -177,6 +183,9 @@ def config(pytestconfig):
         # Query Enhancement (HyDE)
         "use_hyde": cfg.get("use_hyde", False),
         "hyde_max_tokens": cfg.get("hyde_max_tokens", 300),
+
+        # Planner
+        "use_planner": pytestconfig.getoption("--use-planner") or cfg.get("use_planner", False),
     }
 
     # Handle enable/disable chunks
