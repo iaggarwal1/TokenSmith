@@ -1,6 +1,8 @@
 # RajShah-1 gitignore
 code-dump.txt
 
+instructions/
+
 # --- Python ---
 __pycache__/
 *.py[cod]
@@ -246,6 +248,10 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+.claude
+memory
+
+notes/*.md
 
 # Marimo
 marimo/_static/

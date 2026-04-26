@@ -75,3 +75,91 @@ benchmarks:
     keywords: ["lossy decomposition", "spurious tuples", "lossless join", "superkey", "natural join", "information loss", "functional dependency"]
     similarity_threshold: 0.70
     ideal_retrieved_chunks: [431, 430, 432, 433, 440]
+
+  # --- Additional questions added for final report evaluation ---
+  # Balanced across definition, procedural, comparison, explanatory types
+  # query_type field labels each question for per-type analysis in the report
+
+  # Definition queries (narrow, keyword-precise -- heuristic assigns bm25-heavy)
+  - id: "transaction_definition"
+    query_type: "definition"
+    question: "What is the definition of a transaction in database systems?"
+    expected_answer: "A transaction is a unit of program execution that accesses and possibly updates various data items. A transaction must be executed in its entirety or not at all—either all operations of the transaction are completed (committed) or none are (aborted/rolled back). Transactions must preserve database consistency and are characterized by the ACID properties: Atomicity, Consistency, Isolation, and Durability."
+    keywords: ["transaction", "unit of execution", "atomically", "committed", "aborted", "rollback", "ACID", "consistent state"]
+    similarity_threshold: 0.70
+    ideal_retrieved_chunks: []
+
+  - id: "view_definition"
+    query_type: "definition"
+    question: "What is a database view?"
+    expected_answer: "A view is a virtual relation that does not exist in the physical database but is computed by executing a query expression whenever the view is referenced. Views provide a mechanism to hide certain data from users, present a customized representation of data, and simplify complex queries by encapsulating them. Although a view appears to the user as a table, its contents are derived dynamically from the underlying base relations each time they are accessed."
+    keywords: ["view", "virtual relation", "query expression", "not stored", "hide data", "base relation", "derived"]
+    similarity_threshold: 0.70
+    ideal_retrieved_chunks: []
+
+  - id: "index_definition"
+    query_type: "definition"
+    question: "What is the definition of an index in databases?"
+    expected_answer: "An index is a data structure that provides fast access to data records based on search-key values. An index consists of index entries, each containing a search-key value and a pointer to one or more records with that key. Indices drastically reduce the number of disk accesses required to locate records and are fundamental to database performance, though they add overhead to write operations since the index must be updated whenever the underlying data changes."
+    keywords: ["index", "search key", "pointer", "fast access", "disk accesses", "index entries", "write overhead"]
+    similarity_threshold: 0.68
+    ideal_retrieved_chunks: []
+
+  # Procedural queries (step-oriented -- heuristic assigns faiss+bm25+index_keywords)
+  - id: "two_phase_commit_steps"
+    query_type: "procedural"
+    question: "What are the steps in the two-phase commit protocol?"
+    expected_answer: "The two-phase commit protocol works as follows. In the first phase (prepare), the coordinator sends a prepare message to all participant sites; each participant votes yes if it is prepared to commit or no if it must abort, and writes its vote to the log before replying. In the second phase (commit or abort), if all votes are yes the coordinator writes a commit record to its log and sends a commit message to all participants; if any vote is no the coordinator sends an abort message. Each participant then executes the commit or abort and sends an acknowledgment to the coordinator."
+    keywords: ["prepare phase", "commit phase", "coordinator", "participants", "vote", "abort", "acknowledge", "log"]
+    similarity_threshold: 0.68
+    ideal_retrieved_chunks: []
+
+  - id: "query_processing_steps"
+    query_type: "procedural"
+    question: "What are the steps in processing a SQL query?"
+    expected_answer: "SQL query processing involves three main steps: parsing and translation, optimization, and evaluation. The parser checks syntax and translates the SQL query into a relational algebra expression represented as a query tree. The optimizer then generates alternative query execution plans by considering different access paths, join orderings, and operator implementations, estimates the cost of each plan using catalog statistics, and selects the cheapest plan. Finally, the query evaluation engine executes the chosen plan and returns the result to the user."
+    keywords: ["parsing", "translation", "optimization", "evaluation", "query execution plan", "relational algebra", "cost estimation", "access paths"]
+    similarity_threshold: 0.68
+    ideal_retrieved_chunks: []
+
+  - id: "checkpoint_procedure"
+    query_type: "procedural"
+    question: "How does a database perform a checkpoint for recovery purposes?"
+    expected_answer: "To perform a checkpoint, the database system outputs all log records currently in main memory to stable storage, then outputs all modified buffer blocks to disk, and finally writes a checkpoint log record to stable storage. The checkpoint record contains the list of all transactions active at the time of the checkpoint. During recovery after a crash, the system locates the most recent checkpoint in the log and begins the redo pass from that point, avoiding the need to replay the entire log from the beginning."
+    keywords: ["checkpoint", "log record", "flush", "stable storage", "buffer blocks", "recovery", "redo", "active transactions"]
+    similarity_threshold: 0.68
+    ideal_retrieved_chunks: []
+
+  # Comparison queries (contrast-focused -- heuristic assigns faiss+index_keywords)
+  - id: "clustered_vs_unclustered"
+    query_type: "comparison"
+    question: "What is the difference between a clustered and unclustered index?"
+    expected_answer: "In a clustered (or clustering) index, the records in the file are stored in the same order as the index search key, so a sequential scan of the index corresponds to a sequential scan of the actual data. This makes clustered indices highly efficient for range queries. In an unclustered (non-clustering) index, the records are stored in an order different from the index search key, so accessing multiple records via the index may require a separate disk I/O for each record. A file can have at most one clustering index but can have multiple non-clustering indices."
+    keywords: ["clustered", "unclustered", "physical order", "range queries", "disk I/O", "sequential scan", "non-clustering"]
+    similarity_threshold: 0.68
+    ideal_retrieved_chunks: []
+
+  - id: "inner_vs_outer_join"
+    query_type: "comparison"
+    question: "Compare inner join and outer join in SQL"
+    expected_answer: "An inner join returns only those tuples that have matching values in both relations on the join condition, discarding any tuple from either relation that has no counterpart in the other. An outer join extends the inner join by preserving unmatched tuples, padding them with null values where the other relation has no match. A left outer join preserves all tuples from the left relation, a right outer join preserves all from the right relation, and a full outer join preserves all tuples from both relations regardless of whether they have a match."
+    keywords: ["inner join", "outer join", "null values", "left outer join", "right outer join", "full outer join", "unmatched tuples"]
+    similarity_threshold: 0.68
+    ideal_retrieved_chunks: []
+
+  # Explanatory queries (why/reason/explain -- heuristic assigns faiss-heavy)
+  - id: "why_write_ahead_logging"
+    query_type: "explanatory"
+    question: "Why does write-ahead logging improve database recovery?"
+    expected_answer: "Write-ahead logging improves recovery because it guarantees that every change to data pages is first recorded durably in the log on stable storage before being applied to the actual database pages. This ordering invariant means that after a crash the log contains a complete, ordered record of all operations performed by both committed and uncommitted transactions. During recovery, the system can replay the log to redo committed changes that did not reach disk and undo the partial effects of uncommitted transactions, restoring the database to a consistent state without guesswork about which updates were applied."
+    keywords: ["write-ahead logging", "stable storage", "crash", "redo", "undo", "consistent state", "log records", "ordering"]
+    similarity_threshold: 0.70
+    ideal_retrieved_chunks: []
+
+  - id: "why_normalization"
+    query_type: "explanatory"
+    question: "Why is database normalization important?"
+    expected_answer: "Normalization is important because it eliminates redundant storage of information and the update anomalies that redundancy causes. In an unnormalized schema the same fact may appear in many tuples, leading to insertion anomalies (inability to record a fact without recording unrelated facts), deletion anomalies (accidental loss of a fact when an unrelated fact is deleted), and update anomalies (the need to update the same fact in many places to keep the database consistent). Normal forms such as BCNF and 3NF ensure that each fact is recorded exactly once, making the schema easier to maintain and queries more predictable."
+    keywords: ["normalization", "redundancy", "update anomalies", "insertion anomalies", "deletion anomalies", "BCNF", "3NF", "consistent"]
+    similarity_threshold: 0.70
+    ideal_retrieved_chunks: []

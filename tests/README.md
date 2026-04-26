@@ -5,6 +5,7 @@ A simplified and flexible testing framework for benchmarking TokenSmith's RAG sy
 ## Overview
 
 The testing framework allows you to:
+
 - Run benchmark questions through the full TokenSmith pipeline
 - Evaluate answers using multiple metrics (semantic similarity, BLEU, keyword matching, etc.)
 - Compare different configurations (models, retrieval methods, prompts)
@@ -16,9 +17,11 @@ The testing framework allows you to:
 ### Basic Usage
 
 Run all benchmarks with default configuration:
+
 ```bash
 pytest tests/
 ```
+
 Use the `-s` flag to get the output from the LLM model. Without the `-s` flag, the command only shows the result for the metrics
 
 ```bash
@@ -62,7 +65,7 @@ embed_model: "/path/to/models/embedders/Qwen3-Embedding-4B-Q8_0.gguf"
 # Retrieval Configuration
 top_k: 5
 pool_size: 60
-ensemble_method: "rrf"  # or "linear", "weighted"
+ensemble_method: "rrf" # or "linear", "weighted"
 ranker_weights:
   faiss: 0.6
   bm25: 0.4
@@ -71,38 +74,38 @@ rrf_k: 60
 # Generator Configuration
 model_path: "models/generators/qwen2.5-0.5b-instruct-q5_k_m.gguf"
 max_gen_tokens: 400
-system_prompt_mode: "tutor"  # Options: baseline, tutor, concise, detailed
+system_prompt_mode: "tutor" # Options: baseline, tutor, concise, detailed
 
 # Testing Configuration
 use_golden_chunks: false
-output_mode: "terminal"  # terminal or html
-metrics: ["all"]  # or specific: ["semantic", "keyword", "bleu"]
+output_mode: "terminal" # terminal or html
+metrics: ["all"] # or specific: ["semantic", "keyword", "bleu"]
 ```
 
 ### CLI Arguments Reference
 
 All config options can be overridden via CLI (CLI takes priority):
 
-| Argument | Options | Description |
-|----------|---------|-------------|
-| `--benchmark-ids` | comma-separated | Filter specific benchmarks (e.g., "test,transactions") |
-| `--system_prompt_mode` | baseline, tutor, concise, detailed | System prompt style |
-| `--enable-chunks` | flag | Enable chunks in generation (RAG mode) |
-| `--disable-chunks` | flag | Disable chunks (baseline mode) |
-| `--use-golden-chunks` | flag | Use pre-selected golden chunks |
-| `--output-mode` | terminal, html | Output format |
-| `--metrics` | metric name | Metrics to use (can specify multiple times) |
-| `-s` | flag | Show print statements (pytest flag) |
-| `-W ignore::DeprecationWarning` | flag | Suppress FAISS warnings |
+| Argument                        | Options                            | Description                                            |
+| ------------------------------- | ---------------------------------- | ------------------------------------------------------ |
+| `--benchmark-ids`               | comma-separated                    | Filter specific benchmarks (e.g., "test,transactions") |
+| `--system_prompt_mode`          | baseline, tutor, concise, detailed | System prompt style                                    |
+| `--enable-chunks`               | flag                               | Enable chunks in generation (RAG mode)                 |
+| `--disable-chunks`              | flag                               | Disable chunks (baseline mode)                         |
+| `--use-golden-chunks`           | flag                               | Use pre-selected golden chunks                         |
+| `--output-mode`                 | terminal, html                     | Output format                                          |
+| `--metrics`                     | metric name                        | Metrics to use (can specify multiple times)            |
+| `-s`                            | flag                               | Show print statements (pytest flag)                    |
+| `-W ignore::DeprecationWarning` | flag                               | Suppress FAISS warnings                                |
 
 ## System Prompt Modes
 
-| Mode | Description | Use Case |
-|------|-------------|----------|
-| **baseline** | No system prompt | Testing generator alone |
-| **tutor** | Friendly, educational | Default, best for learning |
-| **concise** | Brief, direct | Quick answers, summaries |
-| **detailed** | Comprehensive | In-depth explanations |
+| Mode         | Description           | Use Case                   |
+| ------------ | --------------------- | -------------------------- |
+| **baseline** | No system prompt      | Testing generator alone    |
+| **tutor**    | Friendly, educational | Default, best for learning |
+| **concise**  | Brief, direct         | Quick answers, summaries   |
+| **detailed** | Comprehensive         | In-depth explanations      |
 
 ## Benchmarks Format
 
@@ -115,7 +118,7 @@ benchmarks:
     expected_answer: "Expected answer text..."
     keywords: ["keyword1", "keyword2"]
     similarity_threshold: 0.7
-    golden_chunks: null  # or list of best chunks
+    golden_chunks: null # or list of best chunks
 ```
 
 ### Golden Chunks
@@ -123,6 +126,7 @@ benchmarks:
 Golden chunks are pre-selected text snippets most relevant to a question. To use:
 
 1. Add to benchmarks.yaml:
+
    ```yaml
    golden_chunks:
      - "First most relevant chunk..."
@@ -143,6 +147,7 @@ pytest tests/ --output-mode=terminal -s
 ```
 
 Shows:
+
 - Configuration details
 - Per-benchmark progress
 - Retrieval info
@@ -151,6 +156,7 @@ Shows:
 - Pass/fail status
 
 Example output:
+
 ```
 ============================================================
   TokenSmith Benchmark Configuration
@@ -186,6 +192,7 @@ pytest tests/ --output-mode=html
 ```
 
 Generates:
+
 - `tests/results/benchmark_summary.html` - Interactive report
 - `tests/results/benchmark_results.json` - Detailed data
 - `tests/results/failed_tests.log` - Failure details
@@ -226,6 +233,9 @@ pytest tests/ --benchmark-ids="test" -s
 
 # Run multiple specific benchmarks
 pytest tests/ --benchmark-ids="test,transactions" -s
+
+# Run with an alternate benchmark dataset file
+pytest tests/ --benchmarks-file=tests/benchmarks_curated_v2.yaml -s
 ```
 
 ### Metrics Selection
@@ -265,6 +275,7 @@ cat tests/results/failed_tests.log
 
 **Problem**: Test passes but no output shown \
 **Solution**: Add `-s` flag to see print statements
+
 ```bash
 pytest tests/ -s
 ```
@@ -273,6 +284,7 @@ pytest tests/ -s
 
 **Problem**: Many deprecation warnings \
 **Solution**: Suppress with pytest flag
+
 ```bash
 pytest tests/ -W ignore::DeprecationWarning
 ```
@@ -280,17 +292,20 @@ pytest tests/ -W ignore::DeprecationWarning
 ## Advanced Usage
 
 ### Run Specific Test Function
+
 ```bash
 pytest tests/test_benchmarks.py::test_tokensmith_benchmarks -s
 ```
 
 ### Generate HTML Report Only
+
 ```bash
 pytest tests/ --output-mode=html
 # No terminal output, only HTML report generated
 ```
 
 ### Verbose trace callback printing
+
 ```bash
 pytest --log-cli-level=DEBUG tests/ --config=config/test_config.yaml --benchmark-ids='test' -vv -s --pdb --full-trace --showlocals
 ```

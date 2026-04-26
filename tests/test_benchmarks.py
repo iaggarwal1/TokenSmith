@@ -79,11 +79,11 @@ def run_benchmark(benchmark, config, results_dir, scorer):
     ideal_retrieved_chunks = benchmark.get("ideal_retrieved_chunks", None)
 
     # Print header
-    print(f"\n{'─'*60}")
+    print(f"\n{'-'*60}")
     print(f"  Benchmark: {benchmark_id}")
     print(f"  Question: {question}")
     print(f"  Threshold: {threshold}")
-    print(f"{'─'*60}")
+    print(f"{'-'*60}")
     
     # Get answer from TokenSmith
     try:
@@ -95,7 +95,7 @@ def run_benchmark(benchmark, config, results_dir, scorer):
     except Exception as e:
         import logging, traceback
         error_msg = f"Error running TokenSmith: {e}"
-        print(f"  ❌ FAILED: {error_msg}")
+        print(f"  FAILED: {error_msg}")
         log_failure(results_dir, benchmark_id, error_msg)
         traceback.print_exc()
         logging.exception("Error running TokenSmith")
@@ -105,7 +105,7 @@ def run_benchmark(benchmark, config, results_dir, scorer):
     # Validate answer
     if not retrieved_answer or not retrieved_answer.strip():
         error_msg = f"No answer generated for benchmark '{benchmark_id}'"
-        print(f"  ❌ FAILED: {error_msg}")
+        print(f"  FAILED: {error_msg}")
         log_failure(results_dir, benchmark_id, error_msg)
         return {"passed": False}
     
@@ -114,7 +114,7 @@ def run_benchmark(benchmark, config, results_dir, scorer):
         scores = scorer.calculate_scores(retrieved_answer, expected_answer, keywords, question=question, ideal_retrieved_chunks=ideal_retrieved_chunks, actual_retrieved_chunks=chunks_info)
     except Exception as e:
         error_msg = f"Scoring error: {e}"
-        print(f"  ❌ FAILED: {error_msg}")
+        print(f"  FAILED: {error_msg}")
         log_failure(results_dir, benchmark_id, error_msg)
         return {"passed": False}
     
@@ -176,7 +176,7 @@ def get_tokensmith_answer(question, config, golden_chunks=None):
     from src.main import get_answer
     from src.instrumentation.logging import get_logger
     from src.config import RAGConfig
-    from src.planning import HeuristicQueryPlanner
+    from src.planning import HeuristicQueryPlanner, AblationQueryPlanner, CostModelQueryPlanner
     from src.retriever import BM25Retriever, FAISSRetriever, IndexKeywordRetriever, load_artifacts
     from src.ranking.ranker import EnsembleRanker
     import argparse
@@ -214,13 +214,13 @@ def get_tokensmith_answer(question, config, golden_chunks=None):
     
     # Print status
     if golden_chunks and config["use_golden_chunks"]:
-        print(f"  📌 Using {len(golden_chunks)} golden chunks")
+        print(f"  Using {len(golden_chunks)} golden chunks")
     elif config["disable_chunks"]:
-        print(f"  📭 No chunks (baseline mode)")
+        print(f"  No chunks (baseline mode)")
     else:
         if config.get("use_hyde", False):
-            print(f"  🔬 HyDE enabled - generating hypothetical document...")
-        print(f"  🔍 Retrieving chunks...")
+            print(f"  HyDE enabled - generating hypothetical document...")
+        print(f"  Retrieving chunks...")
     
     logger = get_logger()
 
@@ -258,7 +258,11 @@ def get_tokensmith_answer(question, config, golden_chunks=None):
     }
 
     planner = None
-    if config.get("use_planner", False):
+    if config.get("use_cost_model", False):
+        planner = CostModelQueryPlanner(cfg)
+    elif config.get("use_ablation", False):
+        planner = AblationQueryPlanner(cfg)
+    elif config.get("use_planner", False):
         planner = HeuristicQueryPlanner(cfg)
 
     result = get_answer(
@@ -320,7 +324,7 @@ def print_result(benchmark_id, passed, final_score, threshold, scores, output_mo
     """Print test result based on output mode."""
     if output_mode == "terminal":
         # Detailed terminal output
-        status = "✅ PASSED" if passed else "❌ FAILED"
+        status = "PASSED" if passed else "FAILED"
         print(f"\n  {status}")
         print(f"  Final Score: {final_score:.3f} (threshold: {threshold:.3f})")
         
@@ -330,23 +334,23 @@ def print_result(benchmark_id, passed, final_score, threshold, scores, output_mo
             print(f"  Metric Breakdown:")
             for metric in active_metrics:
                 metric_score = scores.get(f"{metric}_similarity", 0)
-                print(f"    • {metric:12} : {metric_score:.3f}")
+                print(f"    - {metric:12} : {metric_score:.3f}")
         
         keywords_matched = scores.get("keywords_matched", 0)
         total_keywords = len(scores.get("keywords", []))
         if total_keywords > 0:
-            print(f"    • keywords    : {keywords_matched}/{total_keywords}")
+            print(f"    - keywords    : {keywords_matched}/{total_keywords}")
         
         # Display retrieved answer
         if retrieved_answer:
-            print(f"\n  📝 Retrieved Answer:")
+            print(f"\n  Retrieved Answer:")
             print(f"  {'-'*58}")
             for line in retrieved_answer.split('\n'):
                 print(f"  {line}")
             print(f"  {'-'*58}")
     else:
         # Compact output for HTML mode
-        status = "✅" if passed else "❌"
+        status = "PASS" if passed else "FAIL"
         print(f"  {status} Score: {final_score:.3f} (threshold: {threshold:.3f})")
 
 

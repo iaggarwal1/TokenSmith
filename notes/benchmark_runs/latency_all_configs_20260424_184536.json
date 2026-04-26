@@ -1,0 +1,833 @@
+{
+  "summary": {
+    "baseline": {
+      "avg_final": 0.0,
+      "avg_sem": 0.0,
+      "avg_kw": 0.0,
+      "avg_latency": 73.13077900475557
+    },
+    "bm25_only": {
+      "avg_final": 0.0,
+      "avg_sem": 0.0,
+      "avg_kw": 0.0,
+      "avg_latency": 28.197605847616657
+    },
+    "balanced": {
+      "avg_final": 0.0,
+      "avg_sem": 0.0,
+      "avg_kw": 0.0,
+      "avg_latency": 26.54834108095106
+    },
+    "ablation": {
+      "avg_final": 0.0,
+      "avg_sem": 0.0,
+      "avg_kw": 0.0,
+      "avg_latency": 26.316713433338528
+    },
+    "heuristic": {
+      "avg_final": 0.0,
+      "avg_sem": 0.0,
+      "avg_kw": 0.0,
+      "avg_latency": 55.8031305571508
+    },
+    "cost_model": {
+      "avg_final": 0.0,
+      "avg_sem": 0.0,
+      "avg_kw": 0.0,
+      "avg_latency": 33.61123739047408
+    }
+  },
+  "per_benchmark": {
+    "baseline": {
+      "aggregation_grouping": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 88.11462730000494
+      },
+      "acid_properties": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 77.06002209999133
+      },
+      "bptree": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 110.27076429995941
+      },
+      "fd_normalization": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 46.90242220001528
+      },
+      "sql_isolation": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 68.55755709996447
+      },
+      "primary_foreign_keys": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 82.44799590000184
+      },
+      "database_schema": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 67.66644050000468
+      },
+      "book_authors": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 59.73823010001797
+      },
+      "aries_atomicity": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 80.0171696000034
+      },
+      "oltp_vs_analytics": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 82.24375759996474
+      },
+      "lossy_decomposition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 87.29498639999656
+      },
+      "transaction_definition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 58.2312959000119
+      },
+      "view_definition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 56.64936929999385
+      },
+      "index_definition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 65.10107229999267
+      },
+      "two_phase_commit_steps": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 76.04991770000197
+      },
+      "query_processing_steps": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 62.66463139996631
+      },
+      "checkpoint_procedure": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 77.63407359999837
+      },
+      "clustered_vs_unclustered": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 69.83955739997327
+      },
+      "inner_vs_outer_join": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 86.07025310001336
+      },
+      "why_write_ahead_logging": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 75.6538554999861
+      },
+      "why_normalization": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 57.5383598000044
+      }
+    },
+    "bm25_only": {
+      "aggregation_grouping": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 38.83836809999775
+      },
+      "acid_properties": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 20.679965499963146
+      },
+      "bptree": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 41.623068500019144
+      },
+      "fd_normalization": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 17.933658299967647
+      },
+      "sql_isolation": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 24.844395700027235
+      },
+      "primary_foreign_keys": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 39.1023334999918
+      },
+      "database_schema": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 34.737343100016005
+      },
+      "book_authors": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 9.870804200007115
+      },
+      "aries_atomicity": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 20.962156900030095
+      },
+      "oltp_vs_analytics": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 26.827510399976745
+      },
+      "lossy_decomposition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 37.470199599978514
+      },
+      "transaction_definition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 18.953218500013463
+      },
+      "view_definition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 19.887784099963028
+      },
+      "index_definition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 11.30200549995061
+      },
+      "two_phase_commit_steps": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 36.40221079997718
+      },
+      "query_processing_steps": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 19.001140500011388
+      },
+      "checkpoint_procedure": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 32.40193700004602
+      },
+      "clustered_vs_unclustered": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 36.75721670000348
+      },
+      "inner_vs_outer_join": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 36.57022709999001
+      },
+      "why_write_ahead_logging": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 37.03854690003209
+      },
+      "why_normalization": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 30.945631899987347
+      }
+    },
+    "balanced": {
+      "aggregation_grouping": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 38.181528499990236
+      },
+      "acid_properties": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 19.005335099995136
+      },
+      "bptree": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 41.72093810001388
+      },
+      "fd_normalization": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 15.996594799973536
+      },
+      "sql_isolation": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 22.926600000006147
+      },
+      "primary_foreign_keys": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 38.42263380001532
+      },
+      "database_schema": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 21.94585930003086
+      },
+      "book_authors": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 9.729457399982493
+      },
+      "aries_atomicity": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 33.143859600008
+      },
+      "oltp_vs_analytics": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 38.3582467000233
+      },
+      "lossy_decomposition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 27.351343100017402
+      },
+      "transaction_definition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 14.351056699990295
+      },
+      "view_definition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 14.46922369999811
+      },
+      "index_definition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 19.196647199976724
+      },
+      "two_phase_commit_steps": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 36.54841230000602
+      },
+      "query_processing_steps": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 22.694093699974474
+      },
+      "checkpoint_procedure": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 24.910223299986683
+      },
+      "clustered_vs_unclustered": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 20.82078269997146
+      },
+      "inner_vs_outer_join": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 36.81615299999248
+      },
+      "why_write_ahead_logging": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 31.528020600031596
+      },
+      "why_normalization": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 29.39815309998812
+      }
+    },
+    "ablation": {
+      "aggregation_grouping": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 38.758838500012644
+      },
+      "acid_properties": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 17.838904800009914
+      },
+      "bptree": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 39.87151280004764
+      },
+      "fd_normalization": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 17.969833399984054
+      },
+      "sql_isolation": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 29.008437099982984
+      },
+      "primary_foreign_keys": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 38.93560179998167
+      },
+      "database_schema": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 20.004962600010913
+      },
+      "book_authors": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 11.51231000002008
+      },
+      "aries_atomicity": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 19.662664100003894
+      },
+      "oltp_vs_analytics": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 25.80790919996798
+      },
+      "lossy_decomposition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 28.16208070004359
+      },
+      "transaction_definition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 16.07500670000445
+      },
+      "view_definition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 17.903811700001825
+      },
+      "index_definition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 11.421369299991056
+      },
+      "two_phase_commit_steps": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 35.86299340002006
+      },
+      "query_processing_steps": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 19.469214599987026
+      },
+      "checkpoint_procedure": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 22.979910800000653
+      },
+      "clustered_vs_unclustered": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 36.79331539996201
+      },
+      "inner_vs_outer_join": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 36.78949490003288
+      },
+      "why_write_ahead_logging": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 34.66899840004044
+      },
+      "why_normalization": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 33.15381190000335
+      }
+    },
+    "heuristic": {
+      "aggregation_grouping": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 39.26905070000794
+      },
+      "acid_properties": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 65.11885039997287
+      },
+      "bptree": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 86.83246689999942
+      },
+      "fd_normalization": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 75.23219320003409
+      },
+      "sql_isolation": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 60.230644700000994
+      },
+      "primary_foreign_keys": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 69.04220959998202
+      },
+      "database_schema": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 62.31342449999647
+      },
+      "book_authors": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 61.84093720000237
+      },
+      "aries_atomicity": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 80.9721375000081
+      },
+      "oltp_vs_analytics": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 38.5616351000499
+      },
+      "lossy_decomposition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 37.387674600002356
+      },
+      "transaction_definition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 53.91368340002373
+      },
+      "view_definition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 49.806506400054786
+      },
+      "index_definition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 55.39695979998214
+      },
+      "two_phase_commit_steps": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 57.93238499999279
+      },
+      "query_processing_steps": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 40.580115300021134
+      },
+      "checkpoint_procedure": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 22.35839589999523
+      },
+      "clustered_vs_unclustered": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 28.57516609999584
+      },
+      "inner_vs_outer_join": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 68.97852400003467
+      },
+      "why_write_ahead_logging": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 63.05160950002028
+      },
+      "why_normalization": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 54.47117189998971
+      }
+    },
+    "cost_model": {
+      "aggregation_grouping": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 41.96899099997245
+      },
+      "acid_properties": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 19.546583599993028
+      },
+      "bptree": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 39.85349780000979
+      },
+      "fd_normalization": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 26.241953500022646
+      },
+      "sql_isolation": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 31.94395169999916
+      },
+      "primary_foreign_keys": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 39.38647949998267
+      },
+      "database_schema": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 22.698715200007427
+      },
+      "book_authors": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 10.983752600033768
+      },
+      "aries_atomicity": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 31.642774900014047
+      },
+      "oltp_vs_analytics": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 82.76576490001753
+      },
+      "lossy_decomposition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 26.287951899983454
+      },
+      "transaction_definition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 20.22076629998628
+      },
+      "view_definition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 16.69564430002356
+      },
+      "index_definition": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 17.427751400042325
+      },
+      "two_phase_commit_steps": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 34.96943230001489
+      },
+      "query_processing_steps": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 49.40732840000419
+      },
+      "checkpoint_procedure": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 31.64697909995448
+      },
+      "clustered_vs_unclustered": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 57.227087799983565
+      },
+      "inner_vs_outer_join": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 36.8699185999576
+      },
+      "why_write_ahead_logging": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 36.51541539997561
+      },
+      "why_normalization": {
+        "sem": 0.0,
+        "kw": 0.0,
+        "final": 0.0,
+        "latency": 31.535244999977294
+      }
+    }
+  },
+  "query_types": {
+    "aggregation_grouping": "explanatory",
+    "acid_properties": "explanatory",
+    "bptree": "explanatory",
+    "fd_normalization": "explanatory",
+    "sql_isolation": "definition",
+    "primary_foreign_keys": "explanatory",
+    "database_schema": "definition",
+    "book_authors": "explanatory",
+    "aries_atomicity": "explanatory",
+    "oltp_vs_analytics": "comparison",
+    "lossy_decomposition": "explanatory",
+    "transaction_definition": "definition",
+    "view_definition": "definition",
+    "index_definition": "definition",
+    "two_phase_commit_steps": "procedural",
+    "query_processing_steps": "procedural",
+    "checkpoint_procedure": "procedural",
+    "clustered_vs_unclustered": "comparison",
+    "inner_vs_outer_join": "comparison",
+    "why_write_ahead_logging": "explanatory",
+    "why_normalization": "explanatory"
+  }
+}

@@ -46,3 +46,21 @@ class HeuristicQueryPlanner(QueryPlanner):
 
         self._log_decision(cfg)
         return cfg
+
+
+class AblationQueryPlanner(HeuristicQueryPlanner):
+    """Classifies query type but leaves weights unchanged.
+
+    Used to isolate whether weight adaptation (not classification alone)
+    drives quality gains. Expected to produce identical scores to the baseline.
+    """
+
+    @property
+    def name(self) -> str:
+        return "AblationPlanner"
+
+    def plan(self, query: str) -> RAGConfig:
+        kind = self.classify(query)
+        cfg = deepcopy(self.base_cfg)
+        print(f"[{self.name}] query_type={kind} (weights unchanged: {cfg.ranker_weights})")
+        return cfg

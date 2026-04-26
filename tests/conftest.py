@@ -4,6 +4,11 @@ import yaml
 import pytest
 from pathlib import Path
 
+# Force UTF-8 stdout so LLM-generated text with non-ASCII characters
+# doesn't crash on Windows terminals that default to cp1252.
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+
 # Add src to path for imports
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
@@ -131,6 +136,18 @@ def pytest_addoption(parser):
         default=False,
         help="Enable adaptive query planner (adjusts retrieval per query type)"
     )
+    group.addoption(
+        "--use-cost-model",
+        action="store_true",
+        default=False,
+        help="Enable statistics-driven cost model planner (Phase 2)"
+    )
+    group.addoption(
+        "--use-ablation",
+        action="store_true",
+        default=False,
+        help="Enable ablation planner: classifies query type but does NOT change weights"
+    )
 
 
 @pytest.fixture(scope="session")
@@ -186,6 +203,8 @@ def config(pytestconfig):
 
         # Planner
         "use_planner": pytestconfig.getoption("--use-planner") or cfg.get("use_planner", False),
+        "use_cost_model": pytestconfig.getoption("--use-cost-model") or cfg.get("use_cost_model", False),
+        "use_ablation": pytestconfig.getoption("--use-ablation") or cfg.get("use_ablation", False),
     }
 
     # Handle enable/disable chunks
@@ -224,10 +243,10 @@ def benchmarks(pytestconfig, config):
     if selected_ids:
         id_set = set(id.strip() for id in selected_ids.split(','))
         filtered = [b for b in all_benchmarks if b['id'] in id_set]
-        print(f"\n📋 Running {len(filtered)} selected benchmarks: {', '.join(id_set)}")
+        print(f"\nRunning {len(filtered)} selected benchmarks: {', '.join(id_set)}")
         return filtered
-    
-    print(f"\n📋 Running all {len(all_benchmarks)} benchmarks")
+
+    print(f"\nRunning all {len(all_benchmarks)} benchmarks")
     return all_benchmarks
 
 
@@ -254,7 +273,7 @@ def pytest_sessionstart(session):
         from tests.metrics import MetricRegistry
         registry = MetricRegistry()
         available = registry.list_metric_names()
-        print(f"\n📊 Available metrics: {', '.join(available)}\n")
+        print(f"\nAvailable metrics: {', '.join(available)}\n")
         pytest.exit("Metric listing complete", returncode=0)
 
 
@@ -281,7 +300,7 @@ def pytest_sessionfinish(session, exitstatus):
         results_dir = Path(__file__).parent / "results"
         generate_summary_report(results_dir)
     else:
-        print("\n✅ Test session complete (terminal output mode)")
+        print("\nTest session complete (terminal output mode)")
 
 
 def _wait_for_async_grading():
@@ -290,7 +309,7 @@ def _wait_for_async_grading():
         from tests.metrics.async_llm_judge import wait_for_grading, get_results, save_results
         
         print("\n" + "="*60)
-        print("⏳ Waiting for async LLM grading to complete...")
+        print("Waiting for async LLM grading to complete...")
         print("="*60)
         
         wait_for_grading(timeout=300)
@@ -305,10 +324,10 @@ def _wait_for_async_grading():
                 results_file = log_dir / "async_llm_results.json"
                 save_results(results_file)
                 
-                print(f"✅ Async LLM grading complete: {len(results)} answers graded")
+                print(f"Async LLM grading complete: {len(results)} answers graded")
                 print(f"Results saved to: {results_file}\n")
         
     except ImportError:
         pass
     except Exception as e:
-        print(f"⚠️  Async LLM grading failed: {e}")
+        print(f"WARNING: Async LLM grading failed: {e}")

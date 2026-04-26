@@ -22,7 +22,10 @@ class MetricRegistry:
         self.register(SemanticSimilarityMetric())
         self.register(KeywordMatchMetric())
         self.register(NLIEntailmentMetric())
-        self.register(AsyncLLMJudgeMetric())
+        try:
+            self.register(AsyncLLMJudgeMetric())
+        except Exception:
+            pass  # Skip if no Gemini API key is configured
         self.register(ChunkRetrievalMetric())
 
     def register(self, metric: MetricBase):
